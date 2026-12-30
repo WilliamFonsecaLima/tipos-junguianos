@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teste de tipologia junguiana</title>
+  <meta name="claude:search" content="Teste simples de tipos psicológicos de Jung com 24 afirmações. A pessoa responde numa escala de cinco pontos e vê a atitude, a função dominante, a auxiliar e a inferior.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Teste de tipologia junguiana</h1>
+    <p class="texto-suave">
+      São 24 afirmações. Responda como você costuma ser, não como gostaria de ser.<br>
+      1 = discordo totalmente, 3 = mais ou menos, 5 = concordo totalmente.
+    </p>
+
+    <form id="formulario">
+      <!-- As perguntas são criadas pelo script.js a partir de perguntas.js -->
+      <div id="perguntas"></div>
+      <p id="aviso" role="status"></p>
+      <button type="submit">Ver meu resultado</button>
+    </form>
+
+    <section id="resultado" aria-live="polite" tabindex="-1"></section>
+  </main>
+
+  <!-- perguntas.js precisa vir antes de script.js -->
+  <script src="perguntas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* ---------- Cores (tema claro) ---------- */
+:root {
+  color-scheme: light;
+  --cor-fundo: #eef0f6;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1d2140;
+  --cor-texto-suave: #565b7a;
+  --cor-borda: #cdd1e0;
+  --cor-destaque: #4b3fa7;
+  --cor-sobre-destaque: #ffffff;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- Cores (tema escuro) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cor-fundo: #14162a;
+    --cor-cartao: #1e2139;
+    --cor-texto: #e9eaf5;
+    --cor-texto-suave: #a9adca;
+    --cor-borda: #3a3e60;
+    --cor-destaque: #ada2ff;
+    --cor-sobre-destaque: #14162a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cor-fundo: #14162a;
+  --cor-cartao: #1e2139;
+  --cor-texto: #e9eaf5;
+  --cor-texto-suave: #a9adca;
+  --cor-borda: #3a3e60;
+  --cor-destaque: #ada2ff;
+  --cor-sobre-destaque: #14162a;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: 17px/1.55 system-ui, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: auto;
+  padding: 32px 20px;
+}
+
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+.texto-suave {
+  color: var(--cor-texto-suave);
+}
+
+button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  font: inherit;
+  cursor: pointer;
+}
+
+#aviso {
+  min-height: 1.5em;
+}
+
+/* ---------- Perguntas ---------- */
+fieldset {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cor-cartao);
+}
+
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* ---------- Escala de 1 a 5 ---------- */
+.escala {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+/* O botão de rádio fica invisível; o número é o que aparece */
+.escala input {
+  position: absolute;
+  opacity: 0;
+}
+
+.escala span {
+  display: block;
+  padding: 8px 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.escala input:checked + span {
+  border-color: var(--cor-destaque);
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+}
+
+.escala input:focus-visible + span {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* ---------- Barras do resultado ---------- */
+.barra {
+  height: 10px;
+  margin: 4px 0 14px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--cor-borda);
+}
+
+.barra-preenchida {
+  display: block;
+  height: 100%;
+  background: var(--cor-destaque);
+}
